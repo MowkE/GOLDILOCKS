@@ -150,9 +150,9 @@ function draw(app) {
   ctx.stroke();
   ctx.setLineDash([]);
 
-  // planet
+  // planet; with reduced motion it rests at mid transit and the curve is complete
   const lim = 1.35 * (1 + d.k);
-  const xFrac = -lim + state.phase * 2 * lim;
+  const xFrac = app.reducedMotion ? 0 : -lim + state.phase * 2 * lim;
   const px = w / 2 + xFrac * rsPx;
   ctx.fillStyle = '#06141f';
   ctx.beginPath(); ctx.arc(px, cy1, kPx, 0, 7); ctx.fill();
@@ -214,7 +214,9 @@ function draw(app) {
   ctx.restore();
 
   // curve drawn live, synced to the crossing
-  const tNowH = xFrac * (d.star.radius * P.R_SUN) / d.speed / 3600;
+  const tNowH = app.reducedMotion
+    ? Infinity
+    : xFrac * (d.star.radius * P.R_SUN) / d.speed / 3600;
   ctx.strokeStyle = app.color.kelp;
   ctx.lineWidth = 1.8;
   ctx.beginPath();
