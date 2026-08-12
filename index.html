@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOLDILOCKS</title>
+<meta name="description" content="An exoplanet habitability lab. Build a star, place a planet, and find out if water stays liquid. Every number is derived live from real physics.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A1E2C'/%3E%3Cpath d='M16 5c4.5 6 8 9.8 8 14a8 8 0 0 1-16 0c0-4.2 3.5-8 8-14z' fill='%233FD9A4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Martian+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-mode="system">
+
+<header id="topbar">
+  <div class="brand">
+    <h1>GOLDILOCKS</h1>
+    <p>exoplanet habitability lab</p>
+  </div>
+  <nav id="tabs" aria-label="boards">
+    <button class="tab active" data-mode="system">System</button>
+    <button class="tab" data-mode="transit">Transit</button>
+    <button class="tab" data-mode="worlds">Worlds</button>
+  </nav>
+  <ul id="legend" aria-label="what the colors mean">
+    <li><i class="dot kelp"></i>liquid water possible</li>
+    <li><i class="dot magma"></i>too hot</li>
+    <li><i class="dot floe"></i>frozen</li>
+    <li><i class="dot star"></i>star color: its real glow</li>
+  </ul>
+</header>
+
+<main>
+  <aside id="controls" aria-label="controls">
+
+    <section class="ctl-group" data-mode="system">
+      <h2 class="eyebrow">Star</h2>
+      <div class="chips" id="sys-star-chips">
+        <button class="chip" data-mass="0.2"><b>M</b><span>red dwarf</span></button>
+        <button class="chip" data-mass="0.7"><b>K</b><span>orange</span></button>
+        <button class="chip" data-mass="1.0"><b>G</b><span>like our Sun</span></button>
+        <button class="chip" data-mass="1.3"><b>F</b><span>hot white</span></button>
+      </div>
+      <div class="ctl">
+        <div class="ctl-row"><label for="sys-mass">star mass</label><output id="sys-mass-out">1.00 x Sun</output></div>
+        <input type="range" id="sys-mass" min="0.08" max="2" step="0.001" value="1">
+      </div>
+
+      <h2 class="eyebrow">Planet</h2>
+      <div class="ctl">
+        <div class="ctl-row"><label for="sys-dist">distance from star</label><output id="sys-dist-out">1.00 AU</output></div>
+        <input type="range" id="sys-dist" min="0" max="1000" step="1" value="667">
+      </div>
+      <div class="ctl">
+        <div class="ctl-row"><label for="sys-albedo">albedo, how shiny</label><output id="sys-albedo-out">0.30</output></div>
+        <input type="range" id="sys-albedo" min="0" max="0.9" step="0.01" value="0.30">
+      </div>
+      <div class="ctl">
+        <div class="ctl-row"><label for="sys-green">greenhouse blanket</label><output id="sys-green-out">+33 K</output></div>
+        <input type="range" id="sys-green" min="0" max="150" step="1" value="33">
+      </div>
+      <button class="big-btn" id="sys-earth">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.5c2.6 3.4 4.5 5.6 4.5 8a4.5 4.5 0 0 1-9 0c0-2.4 1.9-4.6 4.5-8z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        reset to Earth
+      </button>
+    </section>
+
+    <section class="ctl-group" data-mode="transit" hidden>
+      <h2 class="eyebrow">Presets</h2>
+      <div class="chips cols3" id="tr-chips">
+        <button class="chip" data-preset="jupiter"><b>J</b><span>Jupiter x Sun</span></button>
+        <button class="chip" data-preset="earth"><b>E</b><span>Earth x Sun</span></button>
+        <button class="chip" data-preset="hot"><b>HJ</b><span>hot Jupiter</span></button>
+      </div>
+      <h2 class="eyebrow">Star</h2>
+      <div class="ctl">
+        <div class="ctl-row"><label for="tr-mass">star mass</label><output id="tr-mass-out">1.00 x Sun</output></div>
+        <input type="range" id="tr-mass" min="0.08" max="2" step="0.001" value="1">
+      </div>
+      <h2 class="eyebrow">Planet</h2>
+      <div class="ctl">
+        <div class="ctl-row"><label for="tr-radius">planet size</label><output id="tr-radius-out">11.0 x Earth</output></div>
+        <input type="range" id="tr-radius" min="0" max="1000" step="1" value="800">
+      </div>
+      <div class="ctl">
+        <div class="ctl-row"><label for="tr-dist">distance from star</label><output id="tr-dist-out">5.20 AU</output></div>
+        <input type="range" id="tr-dist" min="0" max="1000" step="1" value="905">
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="tr-limb" checked>
+        <span class="track"></span>
+        limb darkening, dim star edges
+      </label>
+    </section>
+
+    <section class="ctl-group" data-mode="worlds" hidden>
+      <h2 class="eyebrow">Pick a world</h2>
+      <div id="world-list"></div>
+      <button class="big-btn" id="worlds-open">open it in System</button>
+    </section>
+
+  </aside>
+
+  <section id="stage">
+    <div id="canvas-wrap">
+      <canvas id="board"></canvas>
+    </div>
+    <div id="waterline" aria-label="the water line, surface temperature scale">
+      <div class="wl-head">
+        <span class="wl-title">The Water Line</span>
+        <span id="wl-reading">surface 288 K, liquid</span>
+      </div>
+      <div class="wl-track">
+        <i class="wl-notch t273"></i>
+        <i class="wl-notch t373"></i>
+        <span id="wl-link"></span>
+        <span id="wl-eq" title="bare rock temperature"></span>
+        <span id="wl-surf" title="surface temperature with greenhouse">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1.5c2.6 3.4 4.5 5.6 4.5 8a4.5 4.5 0 0 1-9 0c0-2.4 1.9-4.6 4.5-8z"/></svg>
+        </span>
+      </div>
+      <div class="wl-scale">
+        <span>150 K</span>
+        <span class="wl-lab t273">273 K, ice melts</span>
+        <span class="wl-lab t373">373 K, water boils</span>
+        <span>450 K</span>
+      </div>
+    </div>
+  </section>
+
+  <aside id="panel" aria-label="readouts and lesson">
+    <h2 class="eyebrow">Readouts, derived live</h2>
+    <dl id="readouts"></dl>
+
+    <div class="lesson" data-mode="system">
+      <h2 class="eyebrow">Lesson</h2>
+      <h3>Build a solar system</h3>
+      <p>Every star is wrapped in an invisible belt where a planet could keep liquid water on its surface. Astronomers call it the habitable zone. It is the green band on this map, and the lab computes it live from the star you build.</p>
+      <p>One slider sets the star's mass. From mass alone, the lab derives the star's brightness, size, surface temperature, and true color. Bright stars push the green band far out. Dim red stars pull it in close, so close that planets there usually get tidally locked, one face in endless day.</p>
+      <p>Now move the planet, polish or darken its clouds with albedo, and thicken its greenhouse blanket. The water line below gives the verdict: the open ring is the bare rock temperature, the droplet adds the greenhouse, and liquid water needs the droplet in the green.</p>
+      <details class="about">
+        <summary>about this board</summary>
+        <p>The star follows main sequence scaling laws: luminosity climbs steeply with mass, about the fourth power near one solar mass, and radius follows a gentler power law. Its temperature then comes from the Stefan-Boltzmann law, and its on-screen color is integrated from Planck's blackbody spectrum, so the reds and blues you see are physical.</p>
+        <p>The habitable zone uses standard effective flux limits: about 1.1 times Earth's sunlight at the inner edge, the runaway greenhouse limit, and 0.36 at the outer edge, the maximum greenhouse limit. The boiling tick assumes Earth-like air pressure, the tidal lock circle is a rule of thumb for systems a few billion years old, and the orbit animation is sped up so you can watch it. The numbers are not.</p>
+      </details>
+    </div>
+
+    <div class="lesson" data-mode="transit" hidden>
+      <h2 class="eyebrow">Lesson</h2>
+      <h3>Catch a shadow</h3>
+      <p>We almost never see an exoplanet directly. We catch it as it crosses its star and steals a little light. This board shows that crossing edge on, star and planet drawn to true relative scale, and plots the dip as it happens.</p>
+      <p>The depth of the dip compares the planet's face to the star's: planet radius over star radius, squared. Jupiter blocks about one percent of the Sun. Earth blocks about 0.008 percent, a signal so small it took space telescopes like Kepler to find worlds like ours.</p>
+      <p>How long the dip lasts follows from the planet's orbital speed, and that comes from Kepler's third law, so the graph's clock runs on the derived period you see in the readouts. Turn on limb darkening to get the real shape: stars are dimmer near their edges, so the curve bottoms out in a soft bowl instead of a flat floor.</p>
+      <details class="about">
+        <summary>about this board</summary>
+        <p>Depth uses the uniform disk formula. The period comes from Kepler's third law with the star's mass and the orbit size, and the duration assumes the planet crosses the middle of the star's disk. Limb darkening uses a linear law with coefficient 0.6, close to the Sun's in visible light, and the curve is numerically integrated, not sketched.</p>
+        <p>The crossing animation is slowed way down so your eye can follow it. The time axis under the graph runs in real derived hours.</p>
+      </details>
+    </div>
+
+    <div class="lesson" data-mode="worlds" hidden>
+      <h2 class="eyebrow">Lesson</h2>
+      <h3>Real worlds, real data</h3>
+      <p>These are actual measurements from telescopes: each star's mass, size, and temperature, and each planet's orbit and radius. Rows tagged DATA in the readouts are measured. Everything else is computed live from them with the same physics as the System board: brightness, habitable zones, temperatures, orbital periods.</p>
+      <p>Compare the derived year with the measured one. They agree to about a percent for every world here, and that agreement is the whole point: one small set of laws, checked against the sky.</p>
+      <p>Click a world to inspect it and load it into the System board. Notice how TRAPPIST-1's seven planets huddle so close to their faint star that all seven orbits would fit inside a tenth of Venus's, and the green band huddles with them. Mars sits inside our zone too: in the zone is an invitation, not a guarantee.</p>
+      <details class="about">
+        <summary>about this board</summary>
+        <p>Star and planet values are published observations, lightly rounded, in the spirit of the NASA Exoplanet Archive. Exoplanet temperatures here are bare rock equilibrium values with albedo set to 0, the usual convention when we cannot see a world's clouds. Venus, Earth, and Mars use their measured albedos, and their listed surface temperatures are measurements too.</p>
+        <p>No one has measured a radius for Proxima b, so its size here is an estimate from its mass, and it is tagged that way. Kepler-452b and TRAPPIST-1 d land within a percent of the derived inner edge: with a more generous zone definition both are candidates, so the board calls them borderline instead of pretending the line is sharp.</p>
+      </details>
+    </div>
+  </aside>
+</main>
+
+<footer id="hintbar">
+  <span id="hint">Slide the star, drag the planet. Chips are shortcuts. Nothing here is typed in, every readout is derived live.</span>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
