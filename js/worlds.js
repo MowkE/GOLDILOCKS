@@ -161,12 +161,24 @@ function select(app, id, announce) {
 
 const A_LO = Math.log10(0.008), A_HI = Math.log10(3);
 
+/** greedy two-line wrap on comma boundaries, sized to the label column */
+function wrapNote(note) {
+  const parts = note.split(', ');
+  const lines = [''];
+  for (const p of parts) {
+    const probe = lines[lines.length - 1] ? lines[lines.length - 1] + ', ' + p : p;
+    if (probe.length <= 26 || !lines[lines.length - 1]) lines[lines.length - 1] = probe;
+    else lines.push(p);
+  }
+  return lines.slice(0, 2);
+}
+
 function draw(app) {
   const { ctx, width: w, height: h } = app;
   ctx.clearRect(0, 0, w, h);
   state.hits = [];
 
-  const x0 = 186, x1 = w - 26;
+  const x0 = 214, x1 = w - 26;
   const ax = a => x0 + (Math.log10(a) - A_LO) / (A_HI - A_LO) * (x1 - x0);
   const top = 14, bottom = h - 26;
   const rowH = (bottom - top) / state.systems.length;
@@ -190,14 +202,14 @@ function draw(app) {
       ctx.beginPath(); ctx.moveTo(14, top + i * rowH); ctx.lineTo(w - 14, top + i * rowH); ctx.stroke();
     }
 
-    // star name and note
+    // star name and note, wrapped clear of the star dot
     ctx.textAlign = 'left';
     ctx.fillStyle = app.color.foam;
     ctx.font = '10px "Martian Mono", monospace';
-    ctx.fillText(sys.star.name.toUpperCase(), 14, cy - 4);
+    ctx.fillText(sys.star.name.toUpperCase(), 14, cy - 12);
     ctx.fillStyle = app.color.mist;
     ctx.font = '8px "Martian Mono", monospace';
-    ctx.fillText(sys.star.note, 14, cy + 8);
+    wrapNote(sys.star.note).forEach((line, k) => ctx.fillText(line, 14, cy + 1 + k * 11));
 
     // axis
     ctx.strokeStyle = 'rgba(143,179,190,0.25)';
@@ -215,7 +227,7 @@ function draw(app) {
     // the star itself, true blackbody color
     const rs = 4 + 6 * Math.sqrt(sys.star.radius);
     ctx.fillStyle = sys.starColor;
-    ctx.beginPath(); ctx.arc(x0 - 22, cy, rs, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(x0 - 26, cy, rs, 0, 7); ctx.fill();
 
     // planets
     sys.worlds.forEach((wld, j) => {
