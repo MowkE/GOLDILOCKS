@@ -22,6 +22,7 @@
     <button class="tab active" data-mode="system">System</button>
     <button class="tab" data-mode="transit">Transit</button>
     <button class="tab" data-mode="worlds">Worlds</button>
+    <button class="tab" data-mode="life">Life</button>
   </nav>
   <ul id="legend" aria-label="what the colors mean">
     <li><i class="dot kelp"></i>liquid water possible</li>
@@ -100,6 +101,16 @@
       <button class="big-btn" id="worlds-open">open it in System</button>
     </section>
 
+    <section class="ctl-group" data-mode="life" hidden>
+      <h2 class="eyebrow">Earth's toughest, real records</h2>
+      <div id="bug-list"></div>
+      <h2 class="eyebrow">The crust</h2>
+      <div class="ctl">
+        <div class="ctl-row"><label for="life-grad">rock warms, per km down</label><output id="life-grad-out">+25 K per km</output></div>
+        <input type="range" id="life-grad" min="15" max="40" step="1" value="25">
+      </div>
+    </section>
+
   </aside>
 
   <section id="stage">
@@ -169,6 +180,19 @@
         <summary>about this board</summary>
         <p>Star and planet values are published observations, lightly rounded, in the spirit of the NASA Exoplanet Archive. Exoplanet temperatures here are bare rock equilibrium values with albedo set to 0, the usual convention when we cannot see a world's clouds. Venus, Earth, and Mars use their measured albedos, and their listed surface temperatures are measurements too.</p>
         <p>No one has measured a radius for Proxima b, so its size here is an estimate from its mass, and it is tagged that way. Kepler-452b and TRAPPIST-1 d land within a percent of the derived inner edge: with a more generous zone definition both are candidates, so the board calls them borderline instead of pretending the line is sharp.</p>
+      </details>
+    </div>
+
+    <div class="lesson" data-mode="life" hidden>
+      <h2 class="eyebrow">Lesson</h2>
+      <h3>Life without a golden ticket</h3>
+      <p>The habitable zone asks a single question: could starlight keep water liquid on the surface. But life's real shopping list has three items: a liquid to do chemistry in, an energy source, and atoms to build with. Nothing on that list says the liquid must be water, at the surface, or that the energy must be sunlight. This board takes the zone apart, item by item.</p>
+      <p>The proof is local. Every organism on the left is real, with published records tagged DATA: one grows at 395 K in vent water, one divides at 258 K inside Arctic brine, one drinks acid at pH 0, and one lives 2.8 kilometers underground on the byproducts of uranium decay, with no sunlight anywhere in its food chain. Earth life already breaks every Goldilocks rule except needing liquid chemistry itself.</p>
+      <p>So the board hunts for liquid everywhere. Other solvents freeze at other temperatures: brines stay liquid far below 273 K, and Titan's methane lakes are real lakes at 94 K. And every world warms as you dig, which is the dial: a planet frozen at the surface hides a liquid layer at a depth this board derives from your System planet. That is not speculation about aliens. It is arithmetic about where the one non-negotiable ingredient can exist.</p>
+      <details class="about">
+        <summary>about this board</summary>
+        <p>Solvent ranges are laboratory phase data at Earth surface pressure, with eutectic freezing points for the brines, the saltiest mixes that melt lowest. Pressure shifts these numbers on real worlds; the shape of the argument survives. The dig gauge is the plain conductive gradient you set with the dial: Earth's continental average is near 25 K per kilometer, and tide-squeezed moons like Europa and Enceladus run far steeper heating through their ice, which is why both hold real subsurface oceans today.</p>
+        <p>Organism rows are published growth records; the tardigrade row is survival, not growth, and says so. No alien biology is claimed anywhere on this board. The claim is narrower and stronger: the numbers such life would need are numbers Earth life already posts.</p>
       </details>
     </div>
   </aside>

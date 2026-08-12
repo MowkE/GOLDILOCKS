@@ -20,6 +20,19 @@ function auToSlider(a) {
   return Math.round(Math.min(1, Math.max(0, t)) * 1000);
 }
 
+/** the planet as currently built, for boards that inherit it */
+export function currentConditions() {
+  if (!state.d) derive();
+  return {
+    tsurf: state.d.tsurf,
+    teq: state.d.teq,
+    locked: state.d.locked,
+    starTeff: state.d.star.teff,
+    aAU: state.aAU,
+    greenhouse: state.greenhouse,
+  };
+}
+
 function derive() {
   const star = P.starFromMass(state.mass);
   const teq = P.equilibriumTemp(star.teff, star.radius, state.aAU, state.albedo);

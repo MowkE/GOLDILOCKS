@@ -5,8 +5,9 @@ import * as P from './physics.js';
 import { systemBoard } from './system.js';
 import { transitBoard } from './transit.js';
 import { worldsBoard } from './worlds.js';
+import { lifeBoard } from './life.js';
 
-const boards = { system: systemBoard, transit: transitBoard, worlds: worldsBoard };
+const boards = { system: systemBoard, transit: transitBoard, worlds: worldsBoard, life: lifeBoard };
 
 // Water line scale in kelvin.
 const WL_MIN = 150, WL_MAX = 450;
